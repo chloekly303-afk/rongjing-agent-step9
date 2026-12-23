@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.log
+
+# 本地线索（含个人信息）与上传素材：不入库；容器部署挂载持久卷。
+backend/data/leads.json
+backend/data/leads.corrupt-*.json
+backend/data/assets.json
+backend/data/assets.corrupt-*.json
+backend/data/uploads/
+
+# 运行时长期记忆含真实对话与买家信息；只分发 memory_seed.json，不入库。
+backend/data/memory_db.json
+backend/data/memory_db.corrupt-*.json
+
+# Step 9 运行时：审批 / 运行审计 / 任务版本；只分发 seed 与空状态。
+backend/data/approvals.json
+backend/data/approvals.corrupt-*.json
+backend/data/runs.json
+backend/data/runs.corrupt-*.json
+backend/data/tasks.json
+backend/data/tasks.corrupt-*.json
