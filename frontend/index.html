@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06140f">
+  <meta name="color-scheme" content="dark">
+<title>融境智航——全球跨境 OPC 智能决策与执行平台</title>
+<meta name="description" content="融境智航——全球跨境 OPC 智能决策与执行平台：面向跨境一人公司的五 Agent 智能决策与执行平台，以证据闭环、合规复核、人工审批与商业记忆串联市场雷达、跨文化本地化、B2B 报价与首单执行。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="pages.css?v=1">
+  <link rel="stylesheet" href="step9.css?v=1">
+  <!-- marked.js 与 DOMPurify 全部本地加载，离线演示不依赖 CDN。 -->
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主工作区</a>
+  <noscript>
+    <div class="noscript">该工作台需要浏览器启用 JavaScript 才能运行 SSE 多 Agent 协同与产物渲染。</div>
+  </noscript>
+
+  <!-- 图标与品牌资产：全部内联，无外部依赖 -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.4l2.3 6.6 6.9 2.1-6.9 2.1L12 20l-2.3-6.8L2.8 11.1l6.9-2.1L12 2.4Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><path d="M12 12l5.4-5.4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.7-1 10-10-3.7-3.7-10 10L4 20Z"/><path d="M13.5 6.5l4 4"/><path d="M4.5 19.5l3.8-.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6l7-3Z"/><path d="m9 12 2.2 2.2L15.5 9.8"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 13h5l1.5 2h3L15 13h5"/><path d="M8 8.5h8"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 2-2 5 5"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h6v18H6a2 2 0 0 1-2-2V5Z"/><path d="M20 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2V5Z"/><path d="M7 8h2M7 12h2M15 8h2M15 12h2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4.5M12 16.5v.2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4L20 15"/><path d="M20 20v-5h-5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.1 5.1L4 17l3 3 5.4-5.4a4 4 0 0 0 5.1-5.1l-2.5 2.5-2.5-2.5 2-3Z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 7h6v6H7.5A2.5 2.5 0 0 1 5 10.5V7ZM13 7h6v6h-3.5a2.5 2.5 0 0 1-2.5-2.5V7Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 6 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-6-3.8-9S9.5 5.7 12 3Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.2 18-4-7.2L2.5 9.8 21 3Z"/><path d="M9.8 13.8 21 3"/></symbol>
+  </svg>
+
+  
+<div class="app" id="app">
+  <header class="top-shell">
+    <div class="topbar">
+      <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-mark-star">✦</span>
+            <span class="brand-mark-num">01</span>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-line">
+              <span class="brand-cn">融境智航</span>
+                <span class="brand-dot">——</span>
+                <span class="brand-work">全球跨境 OPC 智能决策与执行平台</span>
+            </div>
+              <div class="brand-en">RongJing Agent · Global Cross-Border OPC Decision &amp; Execution Platform</div>
+          </div>
+        </div>
+      <div class="top-actions">
+        <button id="modeBadge" class="mode-badge" type="button" aria-label="当前运行模式" title="加载健康状态">
+          <span class="mode-dot" id="modeDot"></span>
+          <span id="modeLabel">连接检测中…</span>
+        </button>
+        <div class="global-run-cluster" aria-label="全局运行控制">
+          <div class="global-run-badge" id="globalRunBadge" data-state="idle" role="status" aria-live="polite">
+            <span class="run-dot"></span>
+            <span id="globalRunStateLabel">待命</span>
+          </div>
+          <button id="startBtn" class="btn btn-primary" type="button" title="启动五 Agent 协同（Ctrl/⌘ + Enter）">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <svg class="icon btn-icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+            <span id="startBtnLabel">启动多 Agent 协同</span>
+          </button>
+<button id="stopBtn" class="btn btn-stop" type="button" title="停止当前协同" aria-label="停止当前协同" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>
+            <span>停止</span>
+          </button>
+          <button id="resetTaskBtn" class="btn btn-ghost btn-reset-task" type="button" title="重置当前任务：清空时间线、产物与摘要，并恢复当前场景输入；不会删除长期记忆" aria-label="重置当前任务（不删除长期记忆）">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+            <span>重置当前任务</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="多页面导航">
+      
+        <a class="main-nav-link is-active" href="#/workbench" data-route="workbench" aria-current="page">
+          <span class="nav-num">01</span>
+          <span class="nav-copy"><strong>协同工作台</strong><small>MISSION CONTROL</small></span>
+        </a>
+
+        <a class="main-nav-link" href="#/setup" data-route="setup">
+          <span class="nav-num">02</span>
+          <span class="nav-copy"><strong>任务与素材</strong><small>BRIEF & ASSETS</small></span>
+        </a>
+
+        <a class="main-nav-link" href="#/studio" data-route="studio">
+          <span class="nav-num">03</span>
+          <span class="nav-copy"><strong>独立站与营销</strong><small>STUDIO & CONTENT</small></span>
+        </a>
+
+        <a class="main-nav-link" href="#/deals" data-route="deals">
+          <span class="nav-num">04</span>
+          <span class="nav-copy"><strong>报价与线索</strong><small>DEAL DESK</small></span>
+        </a>
+
+        <a class="main-nav-link" href="#/memory" data-route="memory">
+          <span class="nav-num">05</span>
+          <span class="nav-copy"><strong>长期记忆</strong><small>MEMORY ARCHIVE</small></span>
+        </a>
+      <div class="nav-mark" aria-hidden="true">
+        <span>OPC</span>
+        <strong>5</strong>
+        <small>VIEWS</small>
+      </div>
+    </nav>
+  </header>
+
+  <div class="stale-notice" id="staleNotice" role="status" aria-live="polite" hidden>
+      <span class="stale-icon" aria-hidden="true"><svg class="icon"><use href="#i-alert"></use></svg></span>
+      <div class="stale-copy">
+        <strong id="staleTitle">当前输入已修改，下方仍显示上一次运行的结果</strong>
+        <span id="staleSummary">重新运行后才会按当前输入生成新结果。</span>
+      </div>
+      <div class="stale-actions">
+        <button id="staleRerunBtn" class="stale-btn stale-btn-primary" type="button">用当前输入重新运行</button>
+        <button id="staleRestoreBtn" class="stale-btn" type="button">恢复上次输入</button>
+      </div>
+    </div>
+
+  <main id="main" class="router-main">
+    <!-- 01 · WORKBENCH -->
+    <section class="page-view page-workbench" data-page="workbench" id="page-workbench" aria-labelledby="workbenchTitle">
+      <header class="page-head">
+        <div class="page-head-copy">
+          <div class="page-kicker"><span class="page-step">01</span>MISSION CONTROL / 协同工作台</div>
+          <h1 id="workbenchTitle">把这一单，交给五位 Agent 接力</h1>
+          <p class="page-lede">人给目标与边界，五位 Agent 接力完成市场判断、本地化、合规打回、报价与复盘。在这里看实时过程；切去其他页看产物时，SSE 流不会中断。</p>
+        </div>
+        <div class="page-head-side">
+          <span class="head-side-label">PAGE FOCUS</span>
+          <strong>实时过程 · 合规辩论 · 结果入口</strong>
+          <span>运行控制在上方；任务参数在「任务与素材」。</span>
+        </div>
+      </header>
+
+      <div class="quick-console" aria-label="快捷操作">
+        <div class="quick-console-head">
+<div><span class="mini-label">QUICK ACTIONS / 快捷操作</span><span class="quick-context">当前场景 <strong id="quickScenarioLabel">A · 德国 · 露营灯</strong></span></div>
+          <span class="quick-context-note">点击即用；不会丢失当前运行结果</span>
+        </div>
+        <div class="quick-console-body">
+          <div class="quick-scenarios" id="quickScenarioSwitch" role="group" aria-label="快捷切换场景">
+            <button class="wb-scenario-btn is-active" type="button" data-scenario="germany_lamp" aria-pressed="true"><span class="scenario-key">A</span><span>德国 · 露营灯</span></button>
+            <button class="wb-scenario-btn" type="button" data-scenario="us_pet_feeder" aria-pressed="false"><span class="scenario-key">B</span><span>美国 · 喂食器</span></button>
+          </div>
+          <div class="quick-actions">
+            <button id="demoBtn" class="btn btn-demo" type="button" aria-label="一键载入 Demo（露营灯 → 德国）" title="一键载入 Demo（露营灯 → 德国）">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+              <span class="btn-stack"><strong>一键载入 Demo</strong><small id="demoSubLabel">露营灯 → 德国</small></span>
+            </button>
+            <button id="pitchBtn" class="btn btn-ghost btn-pitch" type="button" title="评审与路演视角：查看可一键复制的项目亮点与商业闭环速览" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span>亮点速览</span>
+            </button>
+            <button id="memoryBtn" class="btn btn-ghost" type="button" title="前往 OPC 长期记忆页">
+              <svg class="icon" aria-hidden="true"><use href="#i-memory"></use></svg><span>长期记忆</span><span class="count-pill" id="memoryCount">—</span>
+            </button>
+            <a class="btn btn-ghost" href="#/setup"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><span>任务与素材</span></a>
+          </div>
+        </div>
+      </div>
+
+      <section class="outcome-ribbon" id="outcomeRibbon" aria-label="核心成效摘要">
+      <div class="outcome-tag">
+        <span class="tag-num">03</span>
+        <span class="tag-text">成效摘要</span>
+        <span class="outcome-status" id="outcomeStatus">待运行</span>
+      </div>
+      <div class="outcome-grid">
+        <div class="outcome-cell outcome-market">
+          <div class="outcome-label">目标市场 · 核心合规</div>
+          <div class="outcome-value" id="sumMarket">德国</div>
+          <div class="outcome-sub" id="sumCompliance">CE · 包装法 EPR · WEEE · Impressum</div>
+        </div>
+        <div class="outcome-cell outcome-debate">
+          <div class="outcome-label">合规辩论</div>
+          <div class="outcome-value" id="sumDebate">待运行</div>
+          <div class="outcome-sub" id="sumDebateSub">v1 → 合规官审查 → v2</div>
+        </div>
+        <div class="outcome-cell outcome-quote">
+          <div class="outcome-label">参考报价</div>
+          <div class="outcome-value" id="sumQuote">—</div>
+          <div class="outcome-sub" id="sumQuoteSub">独立站锚点</div>
+        </div>
+        <div class="outcome-cell outcome-margin">
+          <div class="outcome-label">净利率</div>
+          <div class="outcome-value" id="sumMargin">—</div>
+          <div class="outcome-sub" id="sumMarginSub">目标净利</div>
+        </div>
+        <button class="outcome-cell outcome-memory" id="sumMemoryBtn" type="button" title="打开长期记忆库；可在抽屉中重置演示记忆" aria-label="打开 OPC 长期记忆库" >
+          <span class="outcome-label">OPC 长期记忆</span>
+          <span class="outcome-value"><span id="sumMemory">—</span><small> 条</small></span>
+          <span class="outcome-sub" id="sumMemorySub">踩坑 — · 策略 —</span>
+        </button>
+      </div>
+    </section>
+
+      <div class="workbench-grid">
+        <section class="left-panel workbench-timeline" aria-label="Agent 协同与合规辩论时间线">
+        <div class="left-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-mark"></span>MISSION CONTROL</div>
+            <h2 class="left-title">Agent 协同与合规辩论</h2>
+          </div>
+          <div class="run-state" id="runState" data-state="idle" role="status" aria-live="polite">
+            <span class="run-dot"></span>
+            <span id="runStateLabel">待命</span>
+          </div>
+        </div>
+
+        <div class="team-strip" id="teamStrip" aria-label="Agent 团队状态">
+          <div class="agent-card agent-market" data-agent="market_radar" data-state="idle">
+            <div class="agent-avatar"><svg class="icon" aria-hidden="true"><use href="#i-radar"></use></svg></div>
+            <div class="agent-name">市场雷达</div>
+            <div class="agent-role">RADAR</div>
+            <div class="agent-status"><span class="status-dot"></span><span class="agent-status-text">待命</span></div>
+          </div>
+          <div class="agent-card agent-local" data-agent="localization_studio" data-state="idle">
+            <div class="agent-avatar"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg></div>
+            <div class="agent-name">本地化工作室</div>
+            <div class="agent-role">LOCALIZE</div>
+            <div class="agent-status"><span class="status-dot"></span><span class="agent-status-text">待命</span></div>
+          </div>
+          <div class="agent-card agent-compliance" data-agent="compliance_critic" data-state="idle">
+            <div class="agent-avatar"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+            <div class="agent-name">合规批判官</div>
+            <div class="agent-role">COMPLIANCE</div>
+            <div class="agent-status"><span class="status-dot"></span><span class="agent-status-text">待命</span></div>
+          </div>
+          <div class="agent-card agent-inquiry" data-agent="inquiry_closer" data-state="idle">
+            <div class="agent-avatar"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></div>
+            <div class="agent-name">询盘成交官</div>
+            <div class="agent-role">INQUIRY</div>
+            <div class="agent-status"><span class="status-dot"></span><span class="agent-status-text">待命</span></div>
+          </div>
+          <div class="agent-card agent-memory" data-agent="memory_strategist" data-state="idle">
+            <div class="agent-avatar"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></div>
+            <div class="agent-name">记忆复盘官</div>
+            <div class="agent-role">MEMORY</div>
+            <div class="agent-status"><span class="status-dot"></span><span class="agent-status-text">待命</span></div>
+          </div>
+        </div>
+
+        <div class="pipeline" id="pipeline" role="progressbar" aria-label="多 Agent 协同进度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+          <div class="pipe-node" data-stage="0"><span class="pipe-dot"></span><span class="pipe-label">雷达</span></div>
+          <div class="pipe-node" data-stage="1"><span class="pipe-dot"></span><span class="pipe-label">v1 初稿</span></div>
+          <div class="pipe-node" data-stage="2"><span class="pipe-dot"></span><span class="pipe-label">合规审查</span></div>
+          <div class="pipe-node" data-stage="3"><span class="pipe-dot"></span><span class="pipe-label">v2 修订</span></div>
+          <div class="pipe-node" data-stage="4"><span class="pipe-dot"></span><span class="pipe-label">询盘</span></div>
+          <div class="pipe-node" data-stage="5"><span class="pipe-dot"></span><span class="pipe-label">记忆</span></div>
+        </div>
+
+        <div class="debate-bar" id="debateBar" data-state="idle" role="status" aria-live="polite">
+          <div class="debate-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+          <div class="debate-copy">
+            <div class="debate-eyebrow">COMPLIANCE DEBATE</div>
+            <div class="debate-text" id="debateText">等待合规官审查 v1 初稿</div>
+          </div>
+          <div class="debate-chain" id="debateChain">
+            <span class="chain-v1">v1</span><span class="chain-arrow">→</span><span class="chain-v2">v2</span>
+          </div>
+          <button id="debateJump" class="debate-jump" type="button" hidden title="定位到辩论记录">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </div>
+
+        <div class="timeline-head">
+          <div class="timeline-label"><span class="live-dot" id="liveDot"></span>LIVE TIMELINE <span class="timeline-sub">智能体实时事件流</span></div>
+          <div class="timeline-head-actions">
+            <button id="leadsBtn" class="leads-entry" type="button" title="查看 / 导出独立站表单收到的线索" aria-label="前往报价与线索页查看线索">
+              <svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg>
+              <span>线索</span>
+              <span class="lead-count" id="leadCount">0</span>
+            </button>
+            <span class="event-count" id="eventCount">0 条事件</span>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline" tabindex="0" aria-label="事件时间线">
+          <div class="timeline-empty" id="timelineEmpty">
+            <div class="ready-orb" aria-hidden="true">
+              <span class="orb-ring ring-a"></span>
+              <span class="orb-ring ring-b"></span>
+              <span class="orb-core"><svg class="icon"><use href="#i-radar"></use></svg></span>
+              <span class="orb-dot dot-a"></span>
+              <span class="orb-dot dot-b"></span>
+            </div>
+            <div class="empty-eyebrow">MISSION READY</div>
+            <h3>让五位 Agent 接手这一单</h3>
+            <p>市场雷达读取长期记忆 → 本地化 v1 → 合规官真实扫描打回 → v2 修正 → B2B 阶梯报价 → 记忆沉淀。</p>
+            <div class="empty-hint">点击顶部 <kbd>启动多 Agent 协同</kbd> 开始</div>
+          </div>
+          <div class="timeline-list" id="timelineList"></div>
+        </div>
+      </section>
+        <aside class="workbench-side">
+          <section class="panel-card paper-card radar-card" aria-labelledby="wbRadarTitle">
+            <div class="card-topline">
+              <div>
+                <div class="mini-label">MARKET RADAR · ARTIFACT</div>
+                <h2 class="card-title" id="wbRadarTitle">商机雷达</h2>
+              </div>
+              <div class="card-actions">
+                <button id="radarCopyBtn" class="btn-paper" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span></button>
+                <button id="radarDownloadBtn" class="btn-paper" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span>下载</span></button>
+              </div>
+            </div>
+            <div class="card-meta" id="radarMeta">等待运行后生成市场雷达</div>
+            <div class="page-empty" id="workbenchRadarEmpty">
+              <span class="empty-eyebrow">AWAITING MARKET RADAR</span>
+              <strong>市场雷达还没有扫描这一单</strong>
+              <p>启动后，这里会出现目标市场画像、准入与合规要求、页面必填披露清单、买家画像与首单 30 天打法。</p>
+            </div>
+            <div id="workbenchRadarBody" class="markdown-body page-markdown" hidden></div>
+          </section>
+
+          <section class="panel-card glass-card next-card" aria-labelledby="wbNextTitle">
+            <div class="mini-label">NEXT MOVES</div>
+            <h2 class="card-title" id="wbNextTitle">从过程，走向可执行的下一步</h2>
+            <div class="next-grid">
+              <a class="next-link" href="#/studio">
+                <span class="next-num">03</span>
+                <span class="next-copy"><strong>独立站与营销</strong><small id="wbStatusStudio">等待运行后生成</small></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+              <a class="next-link" href="#/deals">
+                <span class="next-num">04</span>
+                <span class="next-copy"><strong>报价与线索</strong><small id="wbStatusDeals">等待报价单与线索</small></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+              <a class="next-link" href="#/memory">
+                <span class="next-num">05</span>
+                <span class="next-copy"><strong>长期记忆</strong><small id="wbStatusMemory">读取记忆库中…</small></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+              <a class="next-link" href="#/setup">
+                <span class="next-num">02</span>
+                <span class="next-copy"><strong>任务与素材</strong><small>补充产品、询盘、Logo 与产品图</small></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02 · SETUP -->
+    <section class="page-view page-setup" data-page="setup" id="page-setup" aria-labelledby="setupTitle" hidden>
+      <header class="page-head">
+        <div class="page-head-copy">
+          <div class="page-kicker"><span class="page-step">02</span>BRIEF &amp; ASSETS / 任务与素材</div>
+          <h1 id="setupTitle">先把一单说清楚，再让 Agent 动手</h1>
+          <p class="page-lede">这里放任务底稿：产品、成本、重量、市场、渠道、买家询盘、品牌 Logo 与产品图。<strong>输入越具体，询盘拆解、合规专项与报价</strong>越有根据；留空项会使用系统最小描述或自动生成。</p>
+        </div>
+        <div class="page-head-side">
+          <span class="head-side-label">PAGE FOCUS</span>
+          <strong>场景预设 · 任务参数 · 询盘 · 素材</strong>
+          <span>完成后回到「协同工作台」或直接启动；本页不会因启动而离开。</span>
+        </div>
+      </header>
+
+      <div class="setup-layout">
+        <div class="setup-main">
+          <section class="panel-card dark-card setup-card" aria-label="任务参数与素材">
+            <div class="section-top">
+              <div><div class="mini-label">01 / BRIEF</div><h2 class="section-title">这单的底稿</h2></div>
+              <span class="section-hint">A/B 场景预设可直接载入；全部字段进入同一 runtime</span>
+            </div>
+            <form id="missionForm" class="mission-form" autocomplete="off" novalidate>
+          <div class="field field-scenario">
+            <span class="field-label">场景预设 <em>ONE-CLICK</em></span>
+            <div class="scenario-switch" id="scenarioSwitch" role="group" aria-label="多场景一键预设">
+              <button class="scenario-btn is-active" type="button" data-scenario="germany_lamp" aria-pressed="true" title="场景 A：便携太阳能露营灯 → 德国 · CE/WEEE/包装合规辩论 + 德语独立站 + 阶梯报价">
+                <span class="scenario-key">A</span><span class="scenario-name">德国 · 露营灯</span>
+              </button>
+              <button class="scenario-btn" type="button" data-scenario="us_pet_feeder" aria-pressed="false" title="场景 B：智能无线宠物喂食器 → 美国 · FCC/宠物接触材料合规 + 北美生活方式营销">
+                <span class="scenario-key">B</span><span class="scenario-name">美国 · 喂食器</span>
+              </button>
+            </div>
+          </div>
+          <label class="field field-product">
+            <span class="field-label">产品名称</span>
+            <input id="productName" name="product_name" type="text" maxlength="120" placeholder="例如：便携太阳能露营灯" required>
+          </label>
+          <label class="field field-cost">
+            <span class="field-label">出厂成本 <em>CNY</em></span>
+            <span class="input-wrap">
+              <span class="affix">¥</span>
+              <input id="costCny" name="cost_cny" type="number" min="0.01" max="1000000" step="0.01" required title="非正数或异常大值将由服务端自动校正并提示">
+            </span>
+          </label>
+          <label class="field field-weight">
+            <span class="field-label">单件重量 <em>KG</em></span>
+            <span class="input-wrap">
+              <input id="weightKg" name="weight_kg" type="number" min="0.01" max="1000" step="0.01" required title="非正数或异常大值将由服务端自动校正并提示">
+              <span class="affix affix-end">kg</span>
+            </span>
+          </label>
+          <label class="field field-country">
+            <span class="field-label">目标市场</span>
+            <select id="targetCountry" name="target_country" required>
+              <option value="美国">美国</option>
+              <option value="德国" selected>德国</option>
+              <option value="法国">法国</option>
+              <option value="英国">英国</option>
+              <option value="日本">日本</option>
+              <option value="澳大利亚">澳大利亚</option>
+              <option value="加拿大">加拿大</option>
+              <option value="新加坡">新加坡</option>
+              <option value="阿联酋">阿联酋</option>
+            </select>
+          </label>
+          <label class="field field-channel">
+            <span class="field-label">目标渠道</span>
+            <select id="targetChannel" name="target_channel">
+              <option value="独立站" selected>独立站</option>
+              <option value="TikTok">TikTok</option>
+              <option value="B2B询盘">B2B询盘</option>
+            </select>
+          </label>
+          <div class="field field-switch">
+            <span class="field-label">运行方式</span>
+            <label class="switch" title="开启后本次运行强制走沙箱，并完整演练 v1 驳回 → v2 修复">
+              <input id="demoMode" type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-text">演示模式</span>
+            </label>
+          </div>
+          <button id="contextToggle" class="btn btn-context" type="button" aria-expanded="true" aria-controls="contextPanel">
+            <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+            <span>任务上下文</span>
+            <span id="contextBadge" class="context-badge">含询盘</span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+        </form>
+            <div id="contextPanel" class="context-panel">
+          <div class="context-inner">
+            <label class="field field-textarea">
+              <span class="field-label-row">
+                <span class="field-label">产品描述与卖点</span>
+                <span class="field-hint">留空时使用产品名作为最小描述</span>
+              </span>
+              <textarea id="productDesc" rows="5" maxlength="4000" placeholder="描述产品核心卖点、参数与使用场景..."></textarea>
+            </label>
+            <div class="field field-textarea">
+              <div class="field-label-row">
+                <span class="field-label">买家询盘 <em>BUYER INQUIRY</em></span>
+                <button id="clearInquiryBtn" class="text-btn" type="button">清空并使用系统自动生成</button>
+              </div>
+              <textarea id="buyerInquiry" rows="5" maxlength="8000" placeholder="留空时，由询盘成交官按目标市场自动生成一封高拟真 B2B 询盘。"></textarea>
+              <span class="field-hint">场景预设已填入德国或美国买手的典型询盘；清空后可观察自动生成路径。</span>
+            </div>
+            <div class="field field-assets">
+              <div class="field-label-row">
+                <span class="field-label">品牌与产品素材 <em>BRAND ASSETS</em></span>
+                <span class="field-hint">PNG / JPEG / WebP · ≤ 4 MB · 保存到本地素材库</span>
+              </div>
+              <div class="asset-grid">
+                <div class="asset-card" data-kind="logo">
+                  <div class="asset-preview is-logo" id="logoAssetPreview" aria-label="品牌 Logo 预览">
+                    <span class="asset-fallback">01</span>
+                  </div>
+                  <div class="asset-card-body">
+                    <div class="asset-card-head"><strong>品牌 Logo</strong><span>独立站页头 · 品牌识别</span></div>
+                    <div class="asset-card-actions">
+                      <label class="asset-upload-btn" for="logoUpload">
+                        <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                        <span>上传图片</span>
+                      </label>
+                      <input id="logoUpload" class="asset-file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="上传品牌 Logo（PNG/JPEG/WebP，≤4MB）">
+                      <button id="logoClear" class="text-btn" type="button">改用内置</button>
+                    </div>
+                    <select id="logoAssetSelect" class="asset-select" aria-label="选择已上传品牌 Logo"></select>
+                    <span class="asset-meta" id="logoAssetMeta">未上传：使用内置 01 标记</span>
+                  </div>
+                </div>
+                <div class="asset-card" data-kind="product">
+                  <div class="asset-preview is-product" id="productAssetPreview" aria-label="产品实拍图预览">
+                    <span class="asset-fallback">SVG</span>
+                  </div>
+                  <div class="asset-card-body">
+                    <div class="asset-card-head"><strong>产品实拍图</strong><span>独立站首屏 · 营销物料</span></div>
+                    <div class="asset-card-actions">
+                      <label class="asset-upload-btn" for="productUpload">
+                        <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                        <span>上传图片</span>
+                      </label>
+                      <input id="productUpload" class="asset-file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="上传产品实拍图（PNG/JPEG/WebP，≤4MB）">
+                      <button id="productClear" class="text-btn" type="button">改用内置</button>
+                    </div>
+                    <select id="productAssetSelect" class="asset-select" aria-label="选择已上传产品实拍图"></select>
+                    <span class="asset-meta" id="productAssetMeta">未上传：使用内置 SVG 视觉</span>
+                  </div>
+                </div>
+              </div>
+              <p id="assetStatus" class="asset-status" role="status" aria-live="polite"></p>
+              <p class="field-hint">上传后自动选中，也可在下拉框选择已上传素材；“改用内置”回退到原有视觉。素材会同时用于独立站与营销物料，切换后会触发旧结果提示。</p>
+            </div>
+          </div>
+        </div>
+            <div class="setup-actions">
+              <button class="btn btn-primary js-start-run" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>启动多 Agent 协同</span>
+              </button>
+              <a class="btn btn-ghost" href="#/workbench">去协同工作台看进度</a>
+              <span class="setup-action-note">启动后可以自由切换页面，SSE 流不会中断。</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="setup-side">
+          <section class="panel-card glass-card checklist-card" aria-labelledby="setupReadinessTitle">
+            <div class="mini-label">BRIEF READINESS</div>
+            <h2 class="side-title" id="setupReadinessTitle">输入完整度</h2>
+            <p class="side-copy">不是打分，而是提醒哪些信息会影响结果。缺失不阻塞运行，但补全后报价、合规与邮件会更贴近真实首单。</p>
+            <div class="readiness-badge" id="setupReadinessBadge">检查中…</div>
+            <ul class="readiness-list" id="setupReadinessList"></ul>
+          </section>
+          <section class="panel-card glass-card" aria-labelledby="setupMarketTitle">
+            <div class="mini-label">MARKET PLAYBOOK</div>
+            <h2 class="side-title" id="setupMarketTitle">目标市场提示</h2>
+            <p class="side-copy">市场不同，准入与表达重点也不同。下面的提示会随目标市场切换。</p>
+            <div class="hint-list" id="setupMarketHints"></div>
+          </section>
+          <section class="panel-card glass-card" aria-labelledby="setupAssetsTitle">
+            <div class="mini-label">ASSET NOTES</div>
+            <h2 class="side-title" id="setupAssetsTitle">素材怎么用</h2>
+            <ul class="plain-list">
+              <li><strong>品牌 Logo</strong>：建议透明底、单色或留白充足；放在独立站页头，也进入营销包署名区。</li>
+              <li><strong>产品实拍图</strong>：建议 4:3 或 16:10、自然光；用于独立站首屏与营销物料预览。</li>
+              <li><strong>合规边界</strong>：不要上传未授权认证标识、医疗功效对比或盗用他人图片；素材只存本地，可随时「改用内置」。</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 03 · STUDIO -->
+    <section class="page-view page-studio" data-page="studio" id="page-studio" aria-labelledby="studioPageTitle" hidden>
+      <header class="page-head">
+        <div class="page-head-copy">
+          <div class="page-kicker"><span class="page-step">03</span>STUDIO &amp; CONTENT / 独立站与营销</div>
+          <h1 id="studioPageTitle">对外只说，有证据的话</h1>
+          <p class="page-lede">一个页面看独立站 v1 → 合规修正 v2 → 人工修订 v3 的演进，另一边看多渠道内容与获客物料。版本切换不会打断运行；在独立站 07 节可以直接模拟留资，线索会保存到「报价与线索」。</p>
+        </div>
+        <div class="page-head-side">
+          <span class="head-side-label">PAGE FOCUS</span>
+          <strong>独立站 v1/v2/v3 · 桌面/移动预览 · 营销物料</strong>
+          <span id="studioReleaseState">等待 v2 合规通过 · 等待营销包生成</span>
+        </div>
+      </header>
+
+      <div class="studio-layout">
+        <div class="studio-main">
+          <div class="studio">
+          <svg class="studio-watermark" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+            <circle cx="260" cy="260" r="236" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="260" cy="260" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="260" cy="260" r="122" fill="none" stroke="currentColor" stroke-width="1"/>
+            <path d="M260 8v504M8 260h504" stroke="currentColor" stroke-width="1"/>
+            <path d="M260 28l13 207 207 25-207 25-13 207-13-207-207-25 207-25 13-207Z" fill="none" stroke="currentColor" stroke-width="1"/>
+            <path d="M260 126l8 118 118 16-118 16-8 118-8-118-118-16 118-16 8-118Z" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="260" cy="260" r="8" fill="currentColor" opacity=".5"/>
+            <g stroke="currentColor" stroke-width="1">
+              <path d="M260 24v18M260 478v18M24 260h18M478 260h18"/>
+            </g>
+          </svg>
+
+          <div class="studio-top">
+            <div class="studio-eyebrow"><span class="eyebrow-mark"></span>ARTIFACT STUDIO <span class="studio-sub">产物工作台</span></div>
+            <div class="studio-hint" id="studioHint">RUN A MISSION TO GENERATE ARTIFACTS</div>
+          </div>
+
+          <div class="studio-tabs" id="studioTabs" role="tablist" aria-label="独立站与营销视图">
+            <button class="studio-tab is-active" type="button" role="tab" aria-selected="true" data-tab="landing_page">
+              <svg class="icon" aria-hidden="true"><use href="#i-desktop"></use></svg>
+              <span>独立站预览</span>
+              <span class="tab-dot" hidden></span>
+            </button>
+            <button class="studio-tab" type="button" role="tab" aria-selected="false" data-tab="marketing_pack">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+              <span>社媒营销</span>
+              <span class="tab-dot" hidden></span>
+            </button>
+          </div>
+
+          <div class="artifact-head" id="artifactHead" hidden>
+            <div class="artifact-title-block">
+              <div class="artifact-eyebrow" id="artifactEyebrow">ARTIFACT</div>
+              <h2 class="artifact-title" id="artifactTitle">—</h2>
+              <div class="artifact-meta" id="artifactMeta"></div>
+            </div>
+            <div class="artifact-actions">
+              <button id="copyBtn" class="btn-paper" type="button" title="复制当前产物内容">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <span>复制内容</span>
+              </button>
+              <button id="downloadBtn" class="btn-paper" type="button" title="下载当前产物文件">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                <span>下载文件</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="landing-toolbar" id="landingToolbar" hidden>
+            <div class="landing-toolbar-row">
+              <div class="version-switch" role="group" aria-label="独立站版本">
+                <button class="version-btn" type="button" data-version="v1" aria-pressed="false">
+                  <span class="v-num">v1</span><span class="v-label">初稿/待整改</span><span class="v-state" data-vstate="v1"></span>
+                </button>
+                <button class="version-btn" type="button" data-version="v2" aria-pressed="false">
+                  <span class="v-num">v2</span><span class="v-label">合规修正版</span><span class="v-state" data-vstate="v2"></span>
+                </button>
+                <button class="version-btn" type="button" data-version="v3" aria-pressed="false" hidden>
+                  <span class="v-num">v3</span><span class="v-label">人工修订</span><span class="v-state" data-vstate="v3"></span>
+                </button>
+              </div>
+              <div class="landing-status" id="landingStatus" data-state="idle">
+                <span class="status-dot"></span><span id="landingStatusText">等待合规复核</span>
+              </div>
+              <div class="landing-toolbar-spacer"></div>
+              <div class="device-switch" role="group" aria-label="预览设备宽度">
+                <button class="device-btn is-active" type="button" data-device="desktop" aria-pressed="true">
+                  <svg class="icon" aria-hidden="true"><use href="#i-desktop"></use></svg><span>桌面端</span>
+                </button>
+                <button class="device-btn" type="button" data-device="mobile" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mobile"></use></svg><span>移动端</span>
+                </button>
+              </div>
+              <button id="openLandingBtn" class="icon-btn paper-icon-btn" type="button" title="在新窗口打开独立站预览" aria-label="在新窗口打开独立站预览">
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+              </button>
+            </div>
+            <div class="fix-strip" id="fixStrip" hidden>
+              <span class="fix-label">FIXED</span>
+              <span class="fix-text" id="fixText"></span>
+            </div>
+          </div>
+
+          <div class="artifact-body" id="artifactBody">
+            <div class="empty-view" id="emptyView">
+              <div class="empty-visual" aria-hidden="true">
+                <svg viewBox="0 0 260 260" class="empty-compass">
+                  <circle cx="130" cy="130" r="112" fill="none" stroke="currentColor" stroke-width="1"/>
+                  <circle cx="130" cy="130" r="86" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 7"/>
+                  <path d="M130 22v216M22 130h216" stroke="currentColor" stroke-width="1"/>
+                  <path d="M130 60l11 59 59 11-59 11-11 59-11-59-59-11 59-11 11-59Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="130" cy="130" r="5" fill="currentColor"/>
+                  <text x="130" y="36" text-anchor="middle">N</text>
+                  <text x="130" y="236" text-anchor="middle">S</text>
+                  <text x="32" y="134" text-anchor="middle">W</text>
+                  <text x="228" y="134" text-anchor="middle">E</text>
+                </svg>
+              </div>
+              <div class="empty-eyebrow" id="emptyEyebrow">AWAITING ARTIFACT</div>
+              <h2 id="emptyTitle">产物将在协同启动后出现</h2>
+              <p id="emptyDesc">载入 Demo 并启动五 Agent 协同：市场雷达、本地化建站、合规官的 v1→v2 打回重写、B2B 阶梯报价与长期记忆复盘，会在这里逐件展开。</p>
+              <div class="empty-hint">产物生成与更新会自动提示红点；独立站 v1/v2 会在此切换预览。</div>
+            </div>
+
+            <div class="markdown-view" id="markdownView" hidden>
+              <div class="markdown-body" id="markdownBody"></div>
+            </div>
+
+            <div class="landing-view" id="landingView" hidden>
+              <div class="landing-stage">
+                <div class="device-area">
+                  <div class="device-frame" id="deviceFrame">
+                    <div class="device-chrome">
+                      <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="chrome-url" id="chromeUrl">独立站预览</span>
+                      <span class="chrome-status" id="chromeStatus">v1</span>
+                    </div>
+                    <div class="device-viewport">
+                      <iframe id="landingFrame" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer" title="独立站落地页预览"></iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <aside class="studio-side">
+          <section class="panel-card glass-card">
+            <div class="mini-label">PRE-FLIGHT</div>
+            <h2 class="side-title">发布前 8 问</h2>
+            <ul class="plain-list check-list">
+              <li>标题、参数与报价单里的产品事实是否一致？</li>
+              <li>是否出现“100%”“第一”“最好”等绝对化或排名宣称？</li>
+              <li>认证、测试报告与专家背书是否有真实文件？</li>
+              <li>是否写了“治疗 / 治愈 / 保证效果”或 before-after？</li>
+              <li>促销、库存与限时信息是否真实可兑现？</li>
+              <li>对比竞品是否有同口径、可验证的依据？</li>
+              <li>评价与用户反馈是否真实、可否追溯？</li>
+              <li>联系信息、隐私说明与退换条款是否清楚？</li>
+            </ul>
+          </section>
+          <section class="panel-card glass-card">
+            <div class="mini-label">VERSION LOGIC</div>
+            <h2 class="side-title">为什么会有 v1、v2 和 v3</h2>
+            <p class="side-copy">v1 是本地化初稿，保留真实会出现的问题；合规官扫描后打回，v2 才补齐披露并修正宣称；v3 是人工修订草稿，只做本地预览，未重新合规扫描、不自动发布。保留版本对照，是为了让每次修改都能追溯到规则、证据与人的判断。</p>
+            <div class="version-legend"><span class="legend-v1">v1</span> 初稿 <span class="legend-arrow">→</span> <span class="legend-v2">v2</span> 合规修正版 <span class="legend-arrow">→</span> <span class="legend-v2">v3</span> 人工草稿</div>
+          </section>
+          <section class="panel-card glass-card">
+            <div class="mini-label">CHANNEL RHYTHM</div>
+            <h2 class="side-title">拿到物料后，先做这 3 件事</h2>
+            <ol class="plain-list step-list">
+              <li><strong>先定首屏</strong>：选一张真实产品图 + 一句可验证卖点，不写空泛口号。</li>
+              <li><strong>再剪 15 秒</strong>：前 3 秒交代使用场景与结果，用同一套参数和披露。</li>
+              <li><strong>最后看平台规则</strong>：发布前用「平台广告审核关注点」逐条过一遍，避免法规过了平台不过。</li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 04 · DEALS -->
+    <section class="page-view page-deals" data-page="deals" id="page-deals" aria-labelledby="dealsTitle" hidden>
+      <header class="page-head">
+        <div class="page-head-copy">
+          <div class="page-kicker"><span class="page-step">04</span>DEAL DESK / 报价与线索</div>
+          <h1 id="dealsTitle">把询盘谈成可履约的首单</h1>
+          <p class="page-lede">把工具算出来的阶梯价、成本与利润放进同一张谈判桌，旁边就是独立站收到的真实线索。先看数字能不能对上，再决定回什么价、怎么跟进。</p>
+        </div>
+        <div class="page-head-side">
+          <span class="head-side-label">PAGE FOCUS</span>
+          <strong>报价单 · 成本/利润 · 邮件 · 线索 · 履约风控</strong>
+          <span>线索来自独立站表单；这里导出后可直接进入 CRM / 邮件。</span>
+        </div>
+      </header>
+
+      <div class="deal-kpis" aria-label="成交关键数字">
+        <div class="deal-kpi"><span>100 件 CIF 参考</span><strong id="dealCif">—</strong><small id="dealCifSub">运行后由工具生成</small></div>
+        <div class="deal-kpi"><span>独立站参考锚点</span><strong id="dealRetail">—</strong><small>零售消费者价</small></div>
+        <div class="deal-kpi"><span>B2B 净利率</span><strong id="dealMargin">—</strong><small>目标净利 30% 复核</small></div>
+        <div class="deal-kpi"><span>有效线索</span><strong id="dealLeadCount">0</strong><small>独立站表单已保存</small></div>
+      </div>
+
+      <div class="deals-stack">
+        <section class="panel-card paper-card quote-panel" aria-labelledby="dealQuoteTitle">
+          <div class="card-topline">
+            <div>
+              <div class="mini-label">QUOTATION &amp; FOLLOW-UP · ARTIFACT</div>
+              <h2 class="card-title" id="dealQuoteTitle">阶梯报价与外贸回复</h2>
+            </div>
+            <div class="card-actions">
+              <button id="quoteCopyBtn" class="btn-paper" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span></button>
+              <button id="quoteDownloadBtn" class="btn-paper" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span>下载</span></button>
+            </div>
+          </div>
+          <div class="card-meta" id="quoteMeta">等待运行后生成报价单</div>
+          <div class="page-empty" id="quoteEmpty">
+            <span class="empty-eyebrow">AWAITING QUOTATION</span>
+            <strong>报价单还没生成</strong>
+            <p>运行后，这里会给出 100 / 500 / 1,000 件 FOB 与 CIF、关税、物流、支付费、单件净利、成本拆解、敏感性与双语外贸回复邮件。</p>
+          </div>
+          <div id="dealsQuotationBody" class="markdown-body page-markdown" hidden></div>
+        </section>
+
+        <section class="panel-card paper-card leads-panel" aria-labelledby="leadInboxTitle">
+          <div class="card-topline">
+            <div>
+              <div class="mini-label">LEAD INBOX · LOCAL DEMO</div>
+              <h2 class="card-title" id="leadInboxTitle">线索与询盘</h2>
+              <p class="card-copy">独立站 07 节表单提交后真实写入本地 <code>backend/data/leads.json</code>；可逐条查看、导出 CSV / JSON 交给销售跟进。</p>
+            </div>
+            <div class="lead-panel-stamp"><span>本地保存</span><strong>不出站</strong></div>
+          </div>
+          <div class="leads-toolbar">
+      <div class="leads-summary" id="leadsSummary">正在读取线索…</div>
+      <div class="leads-actions">
+        <button id="leadsRefresh" class="btn-paper" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          <span>刷新</span>
+        </button>
+        <button id="leadsExportCsv" class="btn-paper" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>导出 CSV</span>
+        </button>
+        <button id="leadsExportJson" class="btn-paper" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>下载 JSON</span>
+        </button>
+      </div>
+    </div>
+          <div class="leads-body" id="leadsBody" tabindex="0"></div>
+          <div class="leads-foot">
+      <span>线索仅写入本机 <code>backend/data/leads.json</code>，不发送到外部；导出前请确认个人信息使用边界。</span>
+    </div>
+        </section>
+
+        <section class="panel-card dark-card deal-sop" aria-labelledby="dealSopTitle">
+          <div class="card-topline">
+            <div>
+              <div class="mini-label">FIRST-ORDER PLAYBOOK</div>
+              <h2 class="card-title" id="dealSopTitle">从询盘到定金的跟进 SOP</h2>
+            </div>
+            <span class="sop-note">面向 OPC 的第一单：先保现金流，再谈规模</span>
+          </div>
+          <div class="sop-grid">
+            <div class="sop-step"><span>01</span><strong>24h 内首次回复</strong><p>确认数量、目的港、认证/测试资料、交期与付款方式；不要先报最低价。</p></div>
+            <div class="sop-step"><span>02</span><strong>资质与文件</strong><p>发合规声明、测试报告清单、包装/标签与授权代表信息；没有的不要编。</p></div>
+            <div class="sop-step"><span>03</span><strong>样品与试单</strong><p>明确样品费、快递账号、样品交期；样品确认后再锁大货排期。</p></div>
+            <div class="sop-step"><span>04</span><strong>报价有效期</strong><p>写清汇率、运费与关税口径；报价单标注有效期与 EXW/FOB/CIF/到门参考。</p></div>
+            <div class="sop-step"><span>05</span><strong>首单付款</strong><p>建议 30% T/T 定金 + 70% 发货前尾款；买家提账期则上调风险评级。</p></div>
+            <div class="sop-step"><span>06</span><strong>生产与验货</strong><p>产前样、过程抽检、尾期检；变更要留书面确认，不口头承诺。</p></div>
+            <div class="sop-step"><span>07</span><strong>出运与单证</strong><p>CI / PL / 提单 / 原产地证 / 合规声明按目的港逐项核对；贸易术语写进 PI。</p></div>
+            <div class="sop-step"><span>08</span><strong>复盘入库</strong><p>成交或失单都记录原因、买家诉求、报价策略与下一轮行动；让下一单更快。</p></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 05 · MEMORY -->
+    <section class="page-view page-memory" data-page="memory" id="page-memory" aria-labelledby="memoryPageTitle" hidden>
+      <header class="page-head">
+        <div class="page-head-copy">
+          <div class="page-kicker"><span class="page-step">05</span>MEMORY ARCHIVE / 长期记忆</div>
+<h1 id="memoryPageTitle">把这一单的<span class="nowrap">经验</span>，留给下一单</h1>
+          <p class="page-lede">这里不是聊天记录，而是 OPC 的复用资产：本轮复盘、踩坑档案、已验证策略、历史报价与每一条独立的 <code>reuse_advice</code>。下一次同类产品、同类市场，先读这里再行动。</p>
+        </div>
+        <div class="page-head-side">
+          <span class="head-side-label">PAGE FOCUS</span>
+          <strong>本轮复盘 · 踩坑/策略 · 历史 · 重置</strong>
+          <span>重置演示记忆只恢复种子，不清除当前时间线与产物。</span>
+        </div>
+      </header>
+
+      <div class="memory-stack">
+        <section class="panel-card paper-card insight-panel" aria-labelledby="memoryInsightTitle">
+          <div class="card-topline">
+            <div>
+              <div class="mini-label">MEMORY INSIGHT · ROUND SUMMARY</div>
+              <h2 class="card-title" id="memoryInsightTitle">本轮复盘沉淀</h2>
+            </div>
+            <div class="card-actions">
+              <button id="memoryInsightCopyBtn" class="btn-paper" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span></button>
+              <button id="memoryInsightDownloadBtn" class="btn-paper" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span>下载</span></button>
+            </div>
+          </div>
+          <div class="card-meta" id="memoryInsightMeta">等待运行后生成本轮复盘</div>
+          <div class="page-empty" id="memoryInsightEmpty">
+            <span class="empty-eyebrow">AWAITING MEMORY INSIGHT</span>
+            <strong>这一轮还没有复盘</strong>
+            <p>完成一次多 Agent 协同后，记忆复盘官会把可复用教训、报价策略、买家诉求与下一轮行动清单写到这里，并同步进入下方长期记忆库。</p>
+          </div>
+          <div id="memoryInsightBody" class="markdown-body page-markdown" hidden></div>
+        </section>
+
+        <section class="memory-ledger" id="memoryDrawer" aria-labelledby="memoryTitle">
+          
+    <div class="drawer-head">
+      <div class="drawer-head-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span>OPC MEMORY LEDGER</div>
+        <h2 id="memoryTitle">长期记忆库 <span>Learning Archive</span></h2>
+        <p>品牌基因 · 定价纪律 · 历史踩坑 · 复盘沉淀</p>
+      </div>
+      <button id="memoryClose" class="btn btn-ghost memory-return" type="button" aria-label="返回协同工作台"><span>返回工作台</span></button>
+    </div>
+    <div class="reset-confirm" id="resetConfirm" role="group" aria-labelledby="resetConfirmTitle" hidden>
+      <div class="reset-confirm-copy">
+        <strong id="resetConfirmTitle">重置演示记忆？</strong>
+        <span>将清空新增的历史、踩坑与策略，恢复初始种子（历史 1 条 · 踩坑 3 条 · 策略 3 条）。当前产物与时间线不会被清除。</span>
+      </div>
+      <div class="reset-confirm-actions">
+        <button id="resetCancelBtn" class="text-btn" type="button">取消</button>
+        <button id="resetConfirmBtn" class="btn-reset-confirm" type="button">确认重置</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="memory-stats" id="memoryStats"></div>
+      <div class="memory-content" id="memoryContent">
+        <div class="drawer-loading"><span class="spinner"></span>正在读取长期记忆…</div>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="drawer-foot-path"><svg class="icon" aria-hidden="true"><use href="#i-memory"></use></svg><span id="memoryStoragePath">backend/data/memory_db.json</span></div>
+      <div class="drawer-foot-actions">
+        <button id="memoryResetBtn" class="text-btn text-btn-danger" type="button" title="将长期记忆恢复为初始演示种子" aria-controls="resetConfirm" aria-expanded="false">重置演示记忆</button>
+        <button id="memoryRefresh" class="text-btn" type="button">刷新记忆</button>
+      </div>
+    </div>
+  
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="pitch-backdrop" id="pitchBackdrop" aria-hidden="true" hidden></div>
+<section class="pitch-modal" id="pitchModal" role="dialog" aria-modal="true" aria-labelledby="pitchTitle" aria-hidden="true" hidden>
+    <div class="pitch-head">
+      <div class="pitch-head-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span>PITCH BRIEF · JUDGE VIEW</div>
+        <h2 id="pitchTitle">方案亮点与商业价值速览 <span>从痛点到闭环，一页讲清</span></h2>
+        <p>面向评审、路演与海报准备的实时版本；打开时按当前运行结果生成，可一键复制全文或 30 秒路演稿。</p>
+      </div>
+      <button id="pitchClose" class="icon-btn pitch-close" type="button" aria-label="关闭亮点速览" title="关闭">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="pitch-body markdown-body" id="pitchBody" tabindex="0"></div>
+    <div class="pitch-foot">
+      <span class="pitch-foot-note">内容由当前场景、合规辩论、工具出参与记忆统计实时拼装；未运行时不虚构实测数字。</span>
+      <div class="pitch-actions">
+        <button id="pitchCopyShort" class="btn-paper" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <span>复制 30 秒路演稿</span>
+        </button>
+        <button id="pitchCopyAll" class="btn-paper" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+          <span>复制全文</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+<div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=7"></script>
+<script src="step9.js?v=1"></script>
+</body>
+</html>
