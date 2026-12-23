@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-19T23:46:14.405105+08:00",
+  "passed": 10,
+  "failed": 0,
+  "not_run": 0,
+  "results": [
+    {
+      "id": "backend-step2",
+      "label": "Step 2 端到端（干净环境）",
+      "status": "PASS",
+      "detail": "113 checks · 4s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/backend-step2.log",
+      "tail": "\n==============================================================================\n关键数字\n==============================================================================\n落地页本地货币价格：50,57 €；语言标记：lang=de；包含 WEEE/Impressum：是\n  100 件：FOB 16.91 / CIF 27.91 德国，单件净利 ¥64.62，净利率 29.99%\n  500 件：FOB 16.73 / CIF 27.73 德国，单件净利 ¥64.21，净利率 29.99%\n  1000 件：FOB 16.55 / CIF 27.55 德国，单件净利 ¥63.81，净利率 30.00%\n长期记忆文件：<TEMP>\\ofo_step2_memory_czoso39b\\memory_db.json；历史 4 条；踩坑 9 条；策略 7 条；最新 episode=episode-7d2379bebae4\n\n==============================================================================\n验收通过：113 项检查全部通过"
+    },
+    {
+      "id": "backend-step4",
+      "label": "Step 4 场景 / 状态 / 记忆恢复",
+      "status": "PASS",
+      "detail": "182 checks · 8s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/backend-step4.log",
+      "tail": "[PASS] 损坏重建 · 坏文件已被重写为合法种子 JSON\n[PASS] 损坏重建 · 原始坏文件已保留 .corrupt 备份\n[PASS] 损坏重建 · 备份保留原始损坏内容\n[PASS] 损坏重建 · 恢复后仍可调用 reset 接口\n[PASS] 损坏重建 · 手动 reset 后 recovered 标记清除\n[PASS] 损坏重建 · 备份文件在 reset 后仍保留\n[PASS] 损坏重建 · 结构非法时自动重建（invalid_schema）\n[PASS] 损坏重建 · 结构非法时快照为种子 1/3/3\n[PASS] 损坏重建 · 结构非法时保留损坏备份\n\n==============================================================================\nStep 4 验收通过：182 项检查全部通过"
+    },
+    {
+      "id": "backend-step5",
+      "label": "Step 5 报价 / 营销 / 跨市场",
+      "status": "PASS",
+      "detail": "125 checks · 8s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/backend-step5.log",
+      "tail": "[PASS] D 日本电子 营销包 · 五平台专属社媒文案与标签组\n[PASS] D 日本电子 营销包 · 四条渠道化短视频脚本（钩子/画面/卖点/CTA）\n[PASS] D 日本电子 营销包 · 关键词词库（核心/长尾/否定与风险词）\n[PASS] D 日本电子 营销包 · 冷启动多渠道路径与开发信/社媒/达人/跟进话术\n[PASS] D 日本电子 营销包 · 平台广告审核关注点\n[PASS] D 日本电子 营销包 · 触达话术为目标语言且带入产品/市场事实\n[PASS] D 日本电子 · 多平台/冷启动/平台规则在目标语言营销包中可用\n[PASS] D 日本电子 · 记忆 episode 记录新品/目标市场与跟进要点\n[PASS] D 日本电子 · 每条踩坑/策略都有 reuse_advice\n\n==============================================================================\nStep 5 验收通过：125 项检查全部通过"
+    },
+    {
+      "id": "backend-step6",
+      "label": "Step 6 线索 / 素材 / 门禁 / 鉴权 / 部署静态",
+      "status": "PASS",
+      "detail": "45 checks · 6s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/backend-step6.log",
+      "tail": "==============================================================================\n部署文件与安全配置静态检查\n==============================================================================\n[PASS] 部署 · Dockerfile 存在且包含依赖安装/非 root/健康检查/启动命令\n[PASS] 部署 · Procfile 存在且按平台 PORT 启动 web 进程\n[PASS] 部署 · .dockerignore 排除 .env / .venv / 真实线索与上传素材\n[PASS] 部署 · .env.example 含访问口令/线索/素材配置说明\n[PASS] 部署 · Dockerfile 不复制 .env 或 .venv\n提示：当前环境未检测到 Docker CLI；Dockerfile/Procfile 已做静态校验，未执行 docker build。\n\n==============================================================================\nStep 6 验收通过：45 项检查全部通过"
+    },
+    {
+      "id": "backend-step9",
+      "label": "Step 9 证据 / 审批 / 调度 / 重试 / 记忆 / 文档",
+      "status": "PASS",
+      "detail": "83 checks · 3s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/backend-step9.log",
+      "tail": "[PASS] 记忆 · 删除先进入审批而非立即删除\n[PASS] 记忆 · 删除审批驳回后记忆仍在\n[PASS] 记忆 · 删除审批通过后真正删除并返回 memory_action\n[PASS] 记忆 · 删除审批留有审批人 / 备注 / 决定时间\n[PASS] 资料上传 · TXT 检测报告被接收且标为待人工核验\n[PASS] 资料上传 · SVG / script 伪装文本被拒绝\n[PASS] 资料上传 · 图片 kind 不允许文本文档\n[PASS] 持久化 · approvals.json / runs.json / tasks.json 均已在临时目录生成\n[PASS] 隔离 · 审批 / 运行 / 任务文件写入临时目录\n\n==============================================================================\nStep 9 验收通过：83 项检查全部通过"
+    },
+    {
+      "id": "ui-multipage",
+      "label": "多页面 UI（五页 / 跨页 SSE / 390）",
+      "status": "PASS",
+      "detail": "68 checks · 46s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/ui-multipage.log",
+      "tail": "[PASS] 390px · #/deals 无文档横向溢出 / 导航全部可见\n[PASS] 390px · #/memory 无文档横向溢出 / 导航全部可见\n[PASS] 390px · 顶部启动/停止/重置仍可用\n[PASS] 390px · 线索卡片、KPI 与导出按钮可见\n[PASS] 390px · 记忆入口与工作台事件时间线可见\n[PASS] 错误检查 · 无 console error/warning\n[PASS] 错误检查 · 无 pageerror\n[PASS] 错误检查 · 无失败静态/API 响应\n\n==============================================================================\nStep 7 多页面 UI 验收通过：68 项检查全部通过\nUI 报告： <TEMP>\\ofo_multipage_ui_report.json"
+    },
+    {
+      "id": "ui-step5",
+      "label": "Step 5/7 UI（A/B / 亮点速览 / 记忆）",
+      "status": "PASS",
+      "detail": "36 checks · 37s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/ui-step5.log",
+      "tail": "[PASS] 速览 · 全文一键复制含答辩速记\n[PASS] 记忆页 · reuse_advice 逐条可见\n[PASS] 记忆页 · 历史复盘出现 B 产品与美股\n[PASS] 记忆重置 · 恢复种子 1 / 3 / 3\n[PASS] 390px 重置当前任务 · 清空结果、恢复 B 预设、保留记忆\n[PASS] 错误检查 · 无 console error/warning\n[PASS] 错误检查 · 无 pageerror\n[PASS] 错误检查 · 无失败静态/API 响应\n\n==============================================================================\nStep 5/7 UI 验收通过：36 项检查全部通过\nUI 报告： <TEMP>\\ofo_step5_ui_report.json"
+    },
+    {
+      "id": "ui-step6",
+      "label": "Step 6/7 UI（素材 / 线索 / 多市场）",
+      "status": "PASS",
+      "detail": "26 checks · 32s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/ui-step6.log",
+      "tail": "[PASS] 390px 记忆账本 · reuse_advice 可见、无横向溢出\n[PASS] 390px · 重置当前任务按钮可见可用\n[PASS] 390px 重置当前任务 · 清空结果、恢复 A 预设、保留记忆与线索\n[PASS] 多市场 UI · 法国美妆（fr）浏览器全流程 completed + 法文询盘 CTA\n[PASS] 多市场 UI · 日本电子（ja）浏览器全流程 completed + 日文询盘 CTA\n[PASS] 错误检查 · 无 console error/warning\n[PASS] 错误检查 · 无 pageerror\n[PASS] 错误检查 · 无失败静态/API 响应\n\n==============================================================================\nStep 6/7 UI 验收通过：26 项检查全部通过\nUI 报告： <TEMP>\\ofo_step6_ui_report.json"
+    },
+    {
+      "id": "ui-step3",
+      "label": "历史核心契约 UI（多页面适配）",
+      "status": "PASS",
+      "detail": "17 checks · 15s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/ui-step3.log",
+      "tail": "[PASS] A 报价 · 100 件 CIF 与成本/邮件进入同页\n[PASS] A 报价 · KPI 与线索空态\n[PASS] A 记忆 · 品牌 / 踩坑 / 策略 / 历史\n[PASS] A 记忆 · reuse_advice 逐条\n[PASS] A 记忆 · 本轮复盘与账本计数\n[PASS] 记忆重置 · 恢复种子 1 / 3 / 3\n[PASS] 记忆重置 · 当前任务时间线与产物不被清除\n[PASS] 重置当前任务 · 清空结果、不改长期记忆\n[PASS] 错误检查 · 无 console/pageerror/失败响应\n\n==============================================================================\n旧 Step3 核心契约（多页面）通过：17 项检查全部通过"
+    },
+    {
+      "id": "ui-step9",
+      "label": "Step 9 UI（指挥中心 / 审批 / 证据 / v3 / 记忆 / 响应式 / 重连）",
+      "status": "PASS",
+      "detail": "47 checks · 56s",
+      "returncode": 0,
+      "log": "docs/acceptance_logs/ui-step9.log",
+      "tail": "[PASS] 390px · #/setup 无文档横向溢出 / 顶栏 ≤220\n[PASS] 390px · #/studio 无文档横向溢出 / 顶栏 ≤220\n[PASS] 390px · #/deals 无文档横向溢出 / 顶栏 ≤220\n[PASS] 390px · #/memory 无文档横向溢出 / 顶栏 ≤220\n[PASS] 390px · Step9 指挥中心按钮与治理 tabs 可操作\n[PASS] SSE 重连 · 首请求失败前无事件时自动重连并完成（2 次请求，重连 1 次）\n[PASS] 错误检查 · 主流程无 console error/warning\n[PASS] 错误检查 · 主流程无 pageerror\n[PASS] 错误检查 · 主流程无失败静态/API 响应\n\n==============================================================================\nStep 9 UI 验收通过：47 项检查全部通过"
+    }
+  ],
+  "environment_not_run": [
+    {
+      "name": "Docker build / run",
+      "status": "NOT RUN",
+      "note": "未在本机实机构建/运行"
+    },
+    {
+      "name": "真实 LLM 调用",
+      "status": "NOT RUN",
+      "note": "未配置 LLM_API_KEY；沙箱产品流程已通过，真实模式未在此环境验证"
+    },
+    {
+      "name": "公网部署 / HTTPS / 域名",
+      "status": "NOT RUN",
+      "note": "只做本地服务与部署文件静态检查"
+    },
+    {
+      "name": "外部平台发布",
+      "status": "NOT RUN",
+      "note": "本系统未连接建站/广告/邮件平台；审批放行仅为本地放行"
+    }
+  ]
+}
