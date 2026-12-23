@@ -1,6 +1,9 @@
 # 融境智航——全球跨境 OPC 智能决策与执行平台
 
 > RongJing Agent · Global Cross-Border OPC Decision & Execution Platform  
+> 在线展示页（GitHub Pages）：https://chloekly303-afk.github.io/rongjing-agent-step9/ ｜ 源码仓库：https://github.com/chloekly303-afk/rongjing-agent-step9
+
+
 > 面向跨境“一人公司（OPC）”的五 Agent 智能决策与执行平台：以证据闭环、风险控制、人工审批与商业记忆，把市场雷达、跨文化本地化、合规复核、B2B 阶梯报价、线索跟单与长期复盘串成一条可追溯、可审计、可执行的工作流。
 
 **Step 9 已交付（本包）**：在五页 / 五 Agent 工作台之上新增 **证据闭环、Agent 协作闭环、风险控制闭环、商业记忆闭环**；新增市场情报中心、合规证据链、Agent 调度中心、人工审批中心、任务版本管理、14 项专业任务配置、资料上传、本地化对照、全球营销中心、v3 人工修订、报价敏感性扩展、记忆智能中心，以及暂停 / 继续、SSE 自动重连、响应式与可访问性升级。**没有把演示说成已接入真实平台**：全部证据 `is_live=false`，审批后只做本地放行（`external_publish=false`）；Docker 实机构建、真实 LLM、公网与真实数据源仍明确标记为未验证（见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) 与 [docs/Step9_升级说明.md](docs/Step9_升级说明.md)）。
